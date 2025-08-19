@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Recommender</title>
+</head>
+<body>
+    <h1>Enter Your User ID</h1>
+    <form action="/recommend" method="post" id="recommendForm">
+        <input type="number" name="user_id" placeholder="User ID" required>
+        <button type="submit">Get Recommendations</button>
+    </form>
+    <div id="results"></div>
+
+    <script>
+        const form = document.getElementById("recommendForm");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(form);
+            const response = await fetch("/recommend", {
+                method: "POST",
+                body: formData
+            });
+            const data = await response.json();
+            const resultDiv = document.getElementById("results");
+            resultDiv.innerHTML = "<h2>Recommended Books:</h2><ul>" +
+                data.map(book => `<li>${book}</li>`).join('') + "</ul>";
+        });
+    </script>
+</body>
+</html>
